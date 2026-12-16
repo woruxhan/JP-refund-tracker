@@ -2,70 +2,98 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>日本退稅帳本</title>
+<title>退稅帳本</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="退稅帳本">
+<meta name="theme-color" content="#0e1320" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f5f1;--sf:#fff;--tx:#1f2328;--mu:#6b7177;--ln:#e1ded6;--ac:#c2410c;--at:#fff;--ok:#15803d;--wn:#b45309;--bd:#b91c1c;--ch:#efece4;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#17181a;--sf:#222427;--tx:#ecebe7;--mu:#9a9ea4;--ln:#34373b;--ac:#fb923c;--at:#1a1206;--ok:#4ade80;--wn:#fbbf24;--bd:#f87171;--ch:#2c2f33;color-scheme:dark}}
+:root{--bg:#0e1320;--sf:#161d2f;--s2:#1d2640;--ln:#2a3556;--tx:#e9ecf5;--mu:#8b94ad;--ac:#ec5b43;--at:#fff;--ok:#4fd1a1;--wn:#f2b84b;--bd:#ff7070;--idle:#6f7fa8;--sh:none;--hero:radial-gradient(120% 90% at 100% 0%,rgba(236,91,67,.22),transparent 55%),linear-gradient(160deg,#22315c,#161d2f 70%);--heroln:#2f3d6b;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f3f1ec;--sf:#fff;--s2:#eef0f6;--ln:#dcdfe9;--tx:#1b2238;--mu:#6a7390;--ac:#d4452e;--ok:#128a63;--wn:#b9780a;--bd:#c93636;--idle:#7a89b3;--sh:0 1px 2px rgba(20,30,60,.06),0 8px 20px rgba(20,30,60,.07);--hero:radial-gradient(120% 90% at 100% 0%,rgba(212,69,46,.14),transparent 55%),linear-gradient(160deg,#e3e9fb,#fff 72%);--heroln:#d3dbf3;color-scheme:light}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
-header{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);background:var(--sf);border-bottom:1px solid var(--ln);z-index:9}
-.w{max-width:640px;margin:0 auto;padding:0 14px}
-h1{font-size:17px;margin:0;padding:12px 0 8px}
-nav{display:flex;gap:4px;padding-bottom:8px}
-nav button{flex:1;border:0;background:none;padding:8px 0;font:inherit;color:var(--mu);border-radius:8px;cursor:pointer}
-nav button.on{background:var(--ch);color:var(--tx);font-weight:600}
-main{padding:14px 0 40px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:14px}
-.card h2{font-size:15px;margin:0 0 4px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;padding:env(safe-area-inset-top,0px) 0 calc(84px + env(safe-area-inset-bottom,0px))}
+.w{max-width:640px;margin:0 auto;padding:0 16px}
+.num{font-family:ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+header.w{padding-top:18px}h1{font-size:26px;letter-spacing:.04em;margin:0;font-weight:700}
+main{padding-top:14px}
+.card,.hero{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{background:var(--hero);border-color:var(--heroln)}
+h2{font-size:14px;margin:0 0 8px;font-weight:600;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+h2 .n{font-size:11px;background:var(--ac);color:var(--at);border-radius:99px;padding:0 8px;font-weight:700}
 .ds{font-size:12px;color:var(--mu);margin:0 0 8px}
 label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
-input,select,textarea{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:9px 10px}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--tx);background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
 input[type=radio]{width:auto;accent-color:var(--ac)}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:-1px}
 .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.r2>*{min-width:0}
 .rf{font-size:12px;color:var(--mu);margin-top:6px}.rf b{color:var(--tx)}
 .res{border-top:1px dashed var(--ln);margin-top:14px;padding-top:4px}[hidden]{display:none!important}
 .out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
-.out div,.kpi{background:var(--ch);border-radius:8px;padding:8px 10px}
-.out small,.kpi small{display:block;color:var(--mu);font-size:11px}
-.out b,.kpi b{font-size:15px;font-variant-numeric:tabular-nums}.kpi b{font-size:17px}.kpi i{display:block;font-style:normal;color:var(--mu);font-size:12px}
+.out div{background:var(--s2);border-radius:12px;padding:8px 10px}.out small{display:block;color:var(--mu);font-size:11px}.out b{font-size:15px;font-variant-numeric:tabular-nums}
 .bt{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.pri,.sec,.dng{font:inherit;border-radius:8px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.pri,.sec,.dng{font:inherit;border-radius:12px;padding:11px 16px;cursor:pointer;white-space:nowrap}
 .pri{background:var(--ac);color:var(--at);border:0;font-weight:600}.sec{background:none;border:1px solid var(--ln);color:var(--tx)}.dng{background:var(--bd);color:#fff;border:0;font-weight:600}
 .pri.f{flex:1}button:disabled{opacity:.4;cursor:not-allowed}
-.msg{font-size:13px;margin-top:8px;min-height:1em}.err{color:var(--bd)}.wn{color:var(--wn)}.ok{color:var(--ok)}
-.it{padding:11px 0;border-top:1px solid var(--ln)}.it:first-child{border-top:0;padding-top:0}
+.msg{font-size:13px;margin-top:8px;min-height:1em}.err{color:var(--bd)}.wn{color:var(--wn)}.ok{color:var(--ok)}.bd{color:var(--bd)}.idle{color:var(--idle)}
+.it{padding:12px 0;border-top:1px dashed var(--ln)}.it:first-child{border-top:0;padding-top:0}
 .tp{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.bg{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--ch);white-space:nowrap;color:var(--mu);margin-left:4px}
+.bg{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--s2);white-space:nowrap;color:var(--mu);margin-left:4px}
 .s-已入帳{color:var(--ok)}.s-失敗{color:var(--bd)}.s-已申請待處理{color:var(--wn)}
 .mt{font-size:12px;color:var(--mu);margin-top:2px}.nm{font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
 .ac{display:flex;gap:14px;margin-top:6px;flex-wrap:wrap}
-.ac button,.lk{background:none;border:0;color:var(--ac);font:inherit;font-size:13px;padding:0;cursor:pointer}.ac .bad{color:var(--bd)}
-.td{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:14px}.td.c{cursor:pointer}
-.sb{font-size:12px;color:var(--mu);margin:10px 0 4px;font-weight:600}.sb+.td{border-top:0}
-.td small{color:var(--mu);display:block;font-size:12px}.td span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-.no{color:var(--mu);font-size:13px;padding:4px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ac button{background:none;border:0;color:var(--ac);font:inherit;font-size:13px;padding:0;cursor:pointer}.ac .bad{color:var(--bd)}
+.no{color:var(--mu);font-size:13px;padding:4px 0}
+.sb{font-size:11px;color:var(--mu);letter-spacing:.08em;margin:14px 0 4px}.sb:first-of-type{margin-top:0}
 .hn{font-size:12px;color:var(--mu);margin-top:8px}.sc{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-weight:500;border-top:0}th:first-child,td:first-child{text-align:left}
-.ad{display:flex;gap:8px;margin-top:10px}.ad input{flex:1}.ex{font-size:13px;background:var(--ch);border-radius:8px;padding:8px 10px;margin-top:10px}
-.sl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln)}.sl.ed{flex-direction:column;gap:8px}.sl>div:first-child{flex:1;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:8px 6px;border-top:1px dashed var(--ln);white-space:nowrap}th{color:var(--mu);font-weight:500;font-size:11px;border-top:0;letter-spacing:.06em}
+th:first-child,td:first-child{text-align:left;font-family:-apple-system,"PingFang TC",sans-serif}.top{color:var(--ok);font-weight:700}
+.ad{display:flex;gap:8px;margin-top:10px}.ad input{flex:1}.ex{font-size:13px;background:var(--s2);border-radius:12px;padding:8px 10px;margin-top:10px}
+.sl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--ln)}.sl.ed{flex-direction:column;gap:8px}.sl>div:first-child{flex:1;min-width:0}
 .sl small{display:block;color:var(--mu);font-size:12px}.off{opacity:.55}
-.dm{border-top:1px solid var(--ln);padding:12px 0}.dm:first-of-type{border-top:0;padding-top:4px}.dm>b{display:block;font-size:14px}
-.box{background:var(--ch);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:13px}.box.w2{border-left:3px solid var(--bd)}
-.bn{background:var(--ch);border-left:3px solid var(--wn);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+.dm{border-top:1px dashed var(--ln);padding:12px 0}.dm:first-of-type{border-top:0;padding-top:4px}.dm>b{display:block;font-size:14px}
+.box{background:var(--s2);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px}.box.w2{border-left:3px solid var(--bd)}
+.bn{background:var(--s2);border-left:3px solid var(--wn);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--ln);background:none;color:var(--mu);font:inherit;font-size:13px;padding:6px 14px;border-radius:99px;cursor:pointer}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:600}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hl small{display:block;color:var(--mu);font-size:12px;letter-spacing:.06em}.big{font-size:38px;font-weight:700;line-height:1.1;margin:2px 0}.hl span{font-size:12px;color:var(--mu)}
+.ring{position:relative;width:84px;height:84px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.ring b{font-size:17px}.ring small{font-size:10px;color:var(--mu)}
+.hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--ln)}
+.hs small{display:block;font-size:11px;color:var(--mu)}.hs b{font-size:15px}
+.stub{-webkit-mask:radial-gradient(circle 8px at 0 50px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50px,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 8px at 0 50px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50px,#0000 97%,#000) right/51% 100% no-repeat;border:0;padding-top:20px}
+.ti{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--ln);cursor:pointer}.sb+.ti{border-top:0}
+.ti>div:first-child{min-width:0}.ti b{font-weight:600;font-size:15px}.ti small{display:block;color:var(--mu);font-size:12px}.ti .r{text-align:right;flex:none}
+.stamp{display:inline-block;border:1.5px solid currentColor;border-radius:5px;padding:0 6px;font-size:10px;font-weight:700;letter-spacing:.08em;margin-top:3px}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:var(--s2)}.bar i{display:block;height:100%;animation:grow .8s both}
+@keyframes grow{from{transform:scaleX(0);transform-origin:left}to{transform:none}}
+.lg{margin-top:12px}.lr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:14px}.lr span:first-child{display:flex;align-items:center;gap:8px}.lr em{font-style:normal;color:var(--mu);font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tl{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);animation:up .5s both}
+.tl small{display:block;color:var(--mu);font-size:11px;letter-spacing:.06em}.tl b{font-size:19px;font-weight:700}.tl i{display:block;font-style:normal;font-size:12px;color:var(--mu)}
+.tab{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:15}
+.tab div{max-width:640px;margin:0 auto;display:flex}
+.tab button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 7px;font:inherit;font-size:11px;color:var(--mu);background:none;border:0;cursor:pointer}
+.tab button.on{color:var(--ac);font-weight:600}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>日本退稅帳本</h1>
-<nav id="tabs"><button data-t="overview">總覽</button><button data-t="settings">設定</button><button data-t="entry">資料登錄</button></nav></div></header>
+<header class="w"><h1>退稅帳本</h1></header>
 <main class="w">
 
 <section id="p-overview" hidden>
-<div id="ovBn"></div>
-<select id="fTrip" aria-label="旅程篩選" style="margin-bottom:14px"></select>
-<div id="todo"></div><div id="kpi"></div><div id="status"></div><div id="cmp"></div>
+<div id="ovBn"></div><div class="chips" id="chips"></div>
+<div class="hero" id="hero"></div><div class="card stub" id="todo"></div><div class="tiles" id="tiles"></div><div class="card" id="status"></div><div class="card" id="cmp"></div>
 </section>
 
 <section id="p-settings" hidden>
@@ -111,6 +139,11 @@ th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--ln);white-spac
 <div class="card"><h2>紀錄 <span id="count" style="color:var(--mu);font-weight:400"></span></h2><div id="list"></div></div>
 </section>
 </main>
+<nav class="tab"><div id="tabs">
+<button data-t="overview"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg>總覽</button>
+<button data-t="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>設定</button>
+<button data-t="entry" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>登錄</button>
+</div></nav>
 <script>
 const KEY='jpRefundTracker_v1',ST=['未申請','已申請待處理','已入帳','失敗'],CH=['現金','信用卡'];
 const $=id=>document.getElementById(id);
@@ -202,33 +235,35 @@ $('taxT').addEventListener('input',()=>{manT=$('taxT').value!=='';recalc()});
 $('st').addEventListener('change',recalc);$('save').addEventListener('click',saveRec);$('cancel').addEventListener('click',()=>{resetForm();msg('')});
 
 /* overview */
+let F='all';
+const SC={'未申請':'var(--idle)','已申請待處理':'var(--wn)','已入帳':'var(--ok)','失敗':'var(--bd)'};
+const tiRows=(l,v,tag,cls)=>l.length?l.map(r=>`<div class="ti" data-id="${r.id}"><div><b>${esc(r.store)}</b><small>${esc(nm('trip',r.trip))}・${esc(nm('co',r.co))}・${r.ch}</small></div><div class="r"><div class="mono">${fj(v(r))}</div><span class="stamp ${cls}">${tag}</span></div></div>`).join(''):'<div class="no">沒有</div>';
 function renderOv(){
- const cur=$('fTrip').value||'all';
- $('fTrip').innerHTML='<option value="all">全部旅程</option>'+S.trip.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
- $('fTrip').value=S.trip.some(t=>String(t.id)===cur)?cur:'all';
+ const tabs=[{id:'all',name:'全部旅程'}].concat(S.trip.map(t=>({id:String(t.id),name:t.name})));
+ if(!tabs.some(t=>t.id===F))F='all';
+ $('chips').innerHTML=tabs.map(t=>`<button class="chip ${F===t.id?'on':''}" data-k="${t.id}">${esc(t.name)}</button>`).join('');
  $('ovBn').innerHTML=S.set.dirty?`<div class="bn">上次匯出後有 ${S.set.dirty} 次新增或修改尚未備份。資料只存在這個瀏覽器，建議到「設定」匯出 CSV。</div>`:'';
- const f=$('fTrip').value,d=f==='all'?S.rec:S.rec.filter(r=>String(r.trip)===f);
+ const d=F==='all'?S.rec:S.rec.filter(r=>String(r.trip)===F);
  const done=d.filter(r=>r.st==='已入帳'),pend=d.filter(r=>r.st==='已申請待處理'),noT=d.filter(r=>r.amtT==null),fail=d.filter(r=>r.st==='失敗'),wT=d.filter(r=>r.amtT!=null);
- const rows=(l,v)=>l.length?l.map(r=>`<div class="td c" data-id="${r.id}"><span>${esc(r.store)}<small>${esc(nm('trip',r.trip))}・${esc(nm('co',r.co))}・${r.ch}</small></span><span>${fj(v(r))}</span></div>`).join(''):'<div class="no">沒有</div>';
- $('todo').innerHTML=`<div class="card"><h2>待辦提醒</h2><div class="sb">已申請、尚未入帳（${pend.length} 筆・預計 ${fj(sum(pend,r=>r.taxJ))}）</div>${rows(pend,r=>r.taxJ)}
- <div class="sb">待補台幣（${noT.length} 筆）</div>${rows(noT,r=>r.amtJ)}<div class="hn">點一下可以編輯該筆。</div></div>`;
- const pj=sum(done,r=>r.actJ),tj=sum(done,r=>r.taxJ);
- $('kpi').innerHTML=`<div class="card"><h2>重點數字</h2><div class="grid">
- <div class="kpi"><small>總消費</small><b>${fj(sum(d,r=>r.amtJ))}</b><i>${ft(sum(wT,r=>r.amtT))}${noT.length?'（未含待補）':''}</i></div>
- <div class="kpi"><small>預計退稅（不含失敗）</small><b>${fj(sum(d.filter(r=>r.st!=='失敗'),r=>r.taxJ))}</b></div>
- <div class="kpi"><small>已入帳</small><b>${fj(pj)}</b><i>${ft(sum(done,r=>r.actT))}</i></div>
- <div class="kpi"><small>待收退稅</small><b>${fj(sum(pend,r=>r.taxJ))}</b></div>
- <div class="kpi"><small>手續費（日幣）</small><b>${fj(tj-pj)}</b></div>
- <div class="kpi"><small>整體淨退稅率</small><b>${done.length?pct(pj/tj):'—'}</b></div>
- <div class="kpi" style="grid-column:1/-1"><small>實際平均匯率（1 日幣 ≈ 台幣）</small><b>${wT.length?(sum(wT,r=>r.amtT)/sum(wT,r=>r.amtJ)).toFixed(4):'—'}</b></div></div>
- <div class="hn">淨退稅率與手續費只計「已入帳」；平均匯率只計已填台幣的紀錄。</div></div>`;
- $('status').innerHTML=`<div class="card"><h2>狀態分布</h2>${ST.map(s=>{const g=d.filter(r=>r.st===s);return `<div class="td"><span ${s==='失敗'?'style="color:var(--bd)"':''}>${s}<small>${g.length} 筆</small></span><span>${fj(sum(g,r=>r.taxJ))}</span></div>`}).join('')}
- ${fail.length?`<div class="hn err">失敗的稅額 ${fj(sum(fail,r=>r.taxJ))} 沒有拿到。</div>`:''}</div>`;
- const grp=(key,label,names)=>{const b=names.map(([k,n])=>{const g=d.filter(r=>r[key]===k);if(!g.length)return'';const dn=g.filter(r=>r.st==='已入帳');
-  return `<tr><td>${esc(n)}</td><td>${g.length}</td><td>${fj(sum(g,r=>r.taxJ))}</td><td>${dn.length?fj(sum(dn,r=>r.taxJ-r.actJ)):'—'}</td><td>${dn.length?pct(sum(dn,r=>r.actJ)/sum(dn,r=>r.taxJ)):'—'}</td></tr>`}).join('');
-  return `<div class="sb">${label}</div>${b?`<div class="sc"><table><tr><th>${label.slice(1)}</th><th>筆數</th><th>稅額</th><th>手續費</th><th>淨退稅率</th></tr>${b}</table></div>`:'<div class="no">沒有資料</div>'}`};
- $('cmp').innerHTML=`<div class="card"><h2>比較</h2>${grp('co','依退稅公司',S.co.map(x=>[x.id,x.name]))}${grp('ch','依退稅管道',CH.map(x=>[x,x]))}<div class="hn">稅額含所有狀態；手續費與淨退稅率只計已入帳，樣本少時僅供參考。</div></div>`}
-$('fTrip').addEventListener('change',renderOv);
+ const pj=sum(done,r=>r.actJ),tj=sum(done,r=>r.taxJ),net=done.length&&tj>0?pj/tj:NaN,C=2*Math.PI*34,dash=isFinite(net)?Math.min(net,1)*C:0;
+ $('hero').innerHTML=`<div class="hrow"><div class="hl"><small>待收退稅</small><div class="big num">${fj(sum(pend,r=>r.taxJ))}</div><span>已申請 ${pend.length} 筆・尚未入帳</span></div>
+ <div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--s2)" stroke-width="8"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash} ${C}"><animate attributeName="stroke-dasharray" from="0 ${C}" to="${dash} ${C}" dur=".9s" fill="freeze"/></circle></svg><div class="c"><b class="num">${isFinite(net)?(net*100).toFixed(0)+'%':'—'}</b><small>淨退稅率</small></div></div></div>
+ <div class="hs"><div><small>已入帳</small><b class="num">${fj(pj)}</b></div><div><small>預計退稅</small><b class="num">${fj(sum(d.filter(r=>r.st!=='失敗'),r=>r.taxJ))}</b></div><div><small>手續費</small><b class="num">${fj(tj-pj)}</b></div></div>`;
+ $('todo').innerHTML=`<h2>待辦提醒 <span class="n">${pend.length+noT.length}</span></h2><div class="sb">待入帳（${pend.length}）</div>${tiRows(pend,r=>r.taxJ,'待入帳','wn')}<div class="sb">待補台幣（${noT.length}）</div>${tiRows(noT,r=>r.amtJ,'待補台幣','idle')}<div class="hn">點一下可以編輯該筆。</div>`;
+ $('tiles').innerHTML=`<div class="tl"><small>總消費</small><b class="num">${fj(sum(d,r=>r.amtJ))}</b><i>${ft(sum(wT,r=>r.amtT))}${noT.length?'（未含待補）':''}</i></div>
+ <div class="tl"><small>平均匯率</small><b class="num">${wT.length?(sum(wT,r=>r.amtT)/sum(wT,r=>r.amtJ)).toFixed(4):'—'}</b><i>1 日幣 ≈ 台幣</i></div>
+ <div class="tl"><small>已入帳（台幣）</small><b class="num">${ft(sum(done,r=>r.actT))}</b></div>
+ <div class="tl"><small>紀錄筆數</small><b class="num">${d.length}</b><i>待補台幣 ${noT.length} 筆</i></div>`;
+ const tot=sum(d,r=>r.taxJ)||1;
+ $('status').innerHTML=`<h2>狀態分布</h2><div class="bar">${ST.map(x=>{const v=sum(d.filter(r=>r.st===x),r=>r.taxJ);return v?`<i style="width:${v/tot*100}%;background:${SC[x]}"></i>`:''}).join('')}</div>
+ <div class="lg">${ST.map(x=>{const g=d.filter(r=>r.st===x);return `<div class="lr"><span><i class="dot" style="background:${SC[x]}"></i>${x} <em>${g.length} 筆</em></span><span class="mono">${fj(sum(g,r=>r.taxJ))}</span></div>`}).join('')}</div>
+ ${fail.length?`<div class="hn err">失敗的稅額 ${fj(sum(fail,r=>r.taxJ))} 沒有拿到。</div>`:''}`;
+ const grp=(key,label,names)=>{const rows=names.map(([k,n])=>{const g=d.filter(r=>r[key]===k);if(!g.length)return null;const dn=g.filter(r=>r.st==='已入帳');
+  return{n,c:g.length,x:sum(g,r=>r.taxJ),f:dn.length?sum(dn,r=>r.taxJ-r.actJ):null,r:dn.length?sum(dn,r=>r.actJ)/sum(dn,r=>r.taxJ):null}}).filter(Boolean);
+  const best=Math.max(...rows.map(x=>x.r==null?-1:x.r));
+  return `<div class="sb">${label}</div>${rows.length?`<div class="sc"><table class="mono"><tr><th>${label.slice(1)}</th><th>筆數</th><th>稅額</th><th>手續費</th><th>淨退稅率</th></tr>${rows.map(x=>`<tr><td>${esc(x.n)}</td><td>${x.c}</td><td>${fj(x.x)}</td><td>${x.f==null?'—':fj(x.f)}</td><td class="${rows.length>1&&x.r!=null&&x.r===best?'top':''}">${x.r==null?'—':pct(x.r)}</td></tr>`).join('')}</table></div>`:'<div class="no">沒有資料</div>'}`};
+ $('cmp').innerHTML=`<h2>比較</h2>${grp('co','依退稅公司',S.co.map(x=>[x.id,x.name]))}${grp('ch','依退稅管道',CH.map(x=>[x,x]))}<div class="hn">綠色為淨退稅率最高者；稅額含所有狀態，手續費與淨退稅率只計已入帳，樣本少時僅供參考。</div>`}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){F=b.dataset.k;renderOv()}});
 $('todo').addEventListener('click',e=>{const r=e.target.closest('[data-id]');if(r)editRec(+r.dataset.id)});
 
 /* settings */
